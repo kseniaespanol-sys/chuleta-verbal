@@ -1190,37 +1190,68 @@ em { font-style: italic; }
           <p class="ticket__note">После оплаты на GetCourse вы моментально получите доступ к книге и закрытым материалам на почту.</p>
         </div><!-- конец ticket__main -->
 
-        <!-- Правая колонка: кнопки оплаты -->
-        <div class="ticket__side" style="display: flex; flex-direction: column; gap: 16px; justify-content: center;">
-          <p class="ticket__ask" style="margin: 0; font-size: var(--text-lg); font-weight: 700;">Выберите валюту оплаты:</p>
+       <!-- Правая колонка: кнопки оплаты и мини-форма для PayPal -->
+        <div class="ticket__side" style="display: flex; flex-direction: column; gap: 14px; justify-content: center;">
+          <p class="ticket__ask" style="margin: 0; font-size: var(--text-lg); font-weight: 700;">Выберите способ оплаты:</p>
           
-          <!-- Оплата в рублях (виджет 1688391) -->
+          <!-- 1. Оплата в рублях (GetCourse) -->
           <a class="btn btn--main sketch" id="btnPayRub" href="https://blablaespanish.com/pl/lite/widget/widget?id=1688391" target="_blank" rel="noopener noreferrer" style="width: 100%; justify-content: flex-start; gap: 14px;">
             <span style="display: inline-grid; place-items: center; width: 28px; height: 28px; background: rgba(58, 32, 82, 0.12); border-radius: 50%; font-family: var(--font-display); font-size: 1.1rem; line-height: 1; color: var(--color-text-strong); flex: none;">
               ₽
             </span>
-            <span>Оплатить в рублях - 8 900 ₽</span>
+            <span>Картой РФ / СБП — 8 900 ₽</span>
           </a>
 
-          <!-- Оплата в евро (виджет 1688392) -->
+          <!-- 2. Оплата в евро картой не-РФ (GetCourse) -->
           <a class="btn btn--ink sketch" id="btnPayEur" href="https://blablaespanish.com/pl/lite/widget/widget?id=1688392" target="_blank" rel="noopener noreferrer" style="width: 100%; justify-content: flex-start; gap: 14px;">
             <svg class="flag" viewBox="0 0 28 20" aria-hidden="true" style="width: 28px; height: 20px; border-radius: 3px; flex: none;"><rect width="28" height="20" fill="#2d4ba0"/><g fill="#ffd34d"><circle cx="14" cy="4.5" r="1.1"/><circle cx="19.5" cy="10" r="1.1"/><circle cx="14" cy="15.5" r="1.1"/><circle cx="8.5" cy="10" r="1.1"/><circle cx="17.9" cy="6.1" r="1.1"/><circle cx="17.9" cy="13.9" r="1.1"/><circle cx="10.1" cy="13.9" r="1.1"/><circle cx="10.1" cy="6.1" r="1.1"/></g></svg>
-            <span>Оплатить в евро - 89 €</span>
+            <span>Картой зарубежного банка — 89 €</span>
           </a>
 
+          <!-- 3. Блок оплаты через PayPal с обязательной фиксацией контактов в Google Таблицу -->
+          <div style="border-top: 2px dashed var(--color-line-soft); padding-top: 14px; margin-top: 4px;">
+            <p style="font-family: var(--font-hand); font-weight: 700; font-size: var(--text-hand-md); color: var(--color-text-strong); margin: 0 0 4px; line-height: 1.1;">
+              Оплата через PayPal (USD или EUR):
+            </p>
+            <p style="font-size: var(--text-xs); color: var(--color-text-muted); margin: 0 0 10px; line-height: 1.4;">
+              Укажите контакты, чтобы мы сразу привязали платёж к вашему аккаунту и открыли доступ к курсу:
+            </p>
+
+            <form id="paypalGateForm" novalidate style="display: grid; gap: 8px;">
+              <div class="field" style="margin-bottom: 4px;">
+                <input id="pp-name" name="name" placeholder="Имя и фамилия (как в PayPal)" required style="font-size: var(--text-sm);">
+                <span class="field__err" id="err-pp-name" aria-live="polite"></span>
+              </div>
+              <div class="field" style="margin-bottom: 4px;">
+                <input id="pp-email" name="contact" type="email" placeholder="Email для доступа к курсу" required style="font-size: var(--text-sm);">
+                <span class="field__err" id="err-pp-email" aria-live="polite"></span>
+              </div>
+              <div class="field" style="margin-bottom: 8px;">
+                <input id="pp-phone" name="phone" type="tel" placeholder="Телефон (WhatsApp / Telegram)" required style="font-size: var(--text-sm);">
+                <span class="field__err" id="err-pp-phone" aria-live="polite"></span>
+              </div>
+
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <button type="button" class="btn btn--paper sketch pp-pay-btn" data-currency="USD" data-url="https://www.paypal.com/ncp/payment/QM4XLP5J7M4JY" style="min-height: 48px; padding: 10px 12px; font-size: var(--text-sm); width: 100%;">
+                  PayPal в $ (USD)
+                </button>
+                <button type="button" class="btn btn--paper sketch pp-pay-btn" data-currency="EUR" data-url="https://www.paypal.com/ncp/payment/6PTXRXWW9CBMW" style="min-height: 48px; padding: 10px 12px; font-size: var(--text-sm); width: 100%;">
+                  PayPal в € (EUR)
+                </button>
+              </div>
+            </form>
+          </div>
+
           <!-- Реквизиты IBAN/Wise -->
-          <div style="border-top: 1.5px dashed var(--color-line-soft); padding-top: 12px; margin-top: 4px;">
-            <p style="font-size: var(--text-xs); color: var(--color-text-muted); margin: 0 0 8px;">
-               Нужен прямой перевод в евро, долларах, USDT? Оплату можно сделать прямым переводом по реквизитам IBAN/Wise.
+          <div style="border-top: 1.5px dashed var(--color-line-soft); padding-top: 10px; margin-top: 2px;">
+            <p style="font-size: var(--text-xs); color: var(--color-text-muted); margin: 0 0 6px;">
+               Нужен прямой перевод по реквизитам IBAN / Wise или USDT?
             </p>
             <a href="https://wa.me/5491168169407?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5,%20%D0%9A%D1%81%D0%B5%D0%BD%D0%B8%D1%8F!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%BF%D0%BB%D0%B0%D1%82%D0%B8%D1%82%D1%8C%20Chuleta%20Verbal%20%D1%87%D0%B5%D1%80%D0%B5%D0%B7%20IBAN/Wise%20(89%20%E2%82%AC)" target="_blank" rel="noopener noreferrer" style="font-weight: 700; font-size: var(--text-sm); color: var(--color-text-strong); text-decoration: underline;">
               Написать в WhatsApp для реквизитов →
             </a>
           </div>
         </div><!-- конец ticket__side -->
-
-      </div><!-- конец ticket -->
-    </section><!-- конец section#buy -->
 
     
     <!-- ================= 11. Анкета предзаписи ================= -->
