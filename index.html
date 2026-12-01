@@ -1538,6 +1538,74 @@ const deadline = new Date('2026-12-01T00:00:00+00:00').getTime();
         }
       });
     });
+ // Фиксация попытки оплаты PayPal в Google Таблицу и переход к оплате
+    document.querySelectorAll('.pp-pay-btn').forEach(btn => {
+      btn.addEventListener('click', function () {
+        const nameEl = document.getElementById('pp-name');
+        const emailEl = document.getElementById('pp-email');
+        const phoneEl = document.getElementById('pp-phone');
+
+        const errName = document.getElementById('err-pp-name');
+        const errEmail = document.getElementById('err-pp-email');
+        const errPhone = document.getElementById('err-pp-phone');
+
+        let valid = true;
+
+        if (!nameEl.value.trim()) {
+          errName.textContent = 'Введите имя и фамилию';
+          nameEl.closest('.field').classList.add('is-error');
+          valid = false;
+        } else {
+          errName.textContent = '';
+          nameEl.closest('.field').classList.remove('is-error');
+        }
+
+        if (!emailEl.value.trim() || !emailEl.value.includes('@')) {
+          errEmail.textContent = 'Введите корректный email для доступа';
+          emailEl.closest('.field').classList.add('is-error');
+          valid = false;
+        } else {
+          errEmail.textContent = '';
+          emailEl.closest('.field').classList.remove('is-error');
+        }
+
+        if (!phoneEl.value.trim()) {
+          errPhone.textContent = 'Введите номер телефона';
+          phoneEl.closest('.field').classList.add('is-error');
+          valid = false;
+        } else {
+          errPhone.textContent = '';
+          phoneEl.closest('.field').classList.remove('is-error');
+        }
+
+        if (!valid) return;
+
+        const currency = this.dataset.currency;
+        const payUrl = this.dataset.url;
+        const originalText = this.textContent;
+
+        this.disabled = true;
+        this.textContent = 'Переходим...';
+
+        const fd = new FormData();
+        fd.append('name', nameEl.value.trim());
+        fd.append('contact', emailEl.value.trim());
+        fd.append('phone', phoneEl.value.trim());
+        fd.append('country', 'PayPal (' + currency + ')');
+        fd.append('type', 'Попытка оплаты PayPal (' + currency + ')');
+        fd.append('amount', currency === 'USD' ? '99 USD' : '89 EUR');
+
+        fetch(scriptURL, {
+          method: 'POST',
+          body: fd,
+          mode: 'no-cors'
+        }).finally(() => {
+          this.disabled = false;
+          this.textContent = originalText;
+          window.location.href = payUrl;
+        });
+      });
+    });
   </script>
 </body>
 </html>
