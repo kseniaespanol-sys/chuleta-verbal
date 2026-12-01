@@ -1160,13 +1160,13 @@ em { font-style: italic; }
     <section class="wrap section" id="buy" aria-labelledby="buy-title">
       <div class="ticket sketch">
         
-        <!-- Левая колонка: таймер до запуска платформы, цена и состав -->
+       <!-- Левая колонка: таймер, цены, график повышения -->
         <div class="ticket__main">
           <h2 id="buy-title">Полный доступ к курсу-справочнику</h2>
           
-          <!-- Счетчик обратного отсчета до открытия платформы -->
+          <!-- Счетчик обратного отсчета до повышения цены -->
           <p style="font-family: var(--font-hand); font-weight: 700; font-size: 1.35rem; color: var(--color-pen); margin: 0 0 6px;">
-            🚀 До открытия интерактивной платформы осталось:
+            ⏰ До повышения стоимости до 9 980 ₽ / 98 € осталось:
           </p>
           <div class="countdown-box" id="timerBox">
             <div class="timer-unit"><span class="timer-num" id="t-days">00</span><span class="timer-lbl">дней</span></div>
@@ -1176,18 +1176,17 @@ em { font-style: italic; }
           </div>
 
           <div class="ticket__price">
-            <span class="big" id="ticketBigPrice">8&nbsp;900&nbsp;₽<svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M104 6C50 4 6 24 8 52s46 44 98 42 88-18 86-46S140 2 78 10" fill="none" stroke="var(--color-pen)" stroke-width="3" stroke-linecap="round"/></svg></span>
-            <span class="label">Книга-справочник + интерактивная платформа</span>
+            <span class="big" id="ticketBigPrice">8&nbsp;990&nbsp;₽<svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M104 6C50 4 6 24 8 52s46 44 98 42 88-18 86-46S140 2 78 10" fill="none" stroke="var(--color-pen)" stroke-width="3" stroke-linecap="round"/></svg></span>
+            <span class="label"><s class="old strike" id="ticketOldPrice">9&nbsp;980&nbsp;₽</s> Текущая цена до 3 декабря</span>
           </div>
 
-          <p style="margin-bottom: 12px;"><b>Что входит и когда открывается:</b></p>
+          <p style="margin-bottom: 12px;"><b>График стоимости:</b></p>
           <ul style="margin: 0 0 16px; padding-left: 20px; font-size: var(--text-sm); line-height: 1.6; color: var(--color-text);">
-            <li><b>Сразу после оплаты:</b> полная книга-справочник в PDF + ePub (11 разделов со схемами, таблицами и QR-кодами на аудио)</li>
-            <li><b>30 ноября:</b> открытие закрытой интерактивной платформы Verboleo с тренажёрами и автопроверкой</li>
-            <li><b>Без ограничений:</b> бессрочный доступ ко всем материалам и обновлениям</li>
+            <li><b>Сейчас (до 3 декабря, 22:30 по Мадриду / 00:30 МСК):</b> 8 990 ₽ / 89 €</li>
+            <li><b>С 3 декабря, 22:30 по Мадриду:</b> 9 980 ₽ / 98 € <span style="color: var(--color-text-muted);">(полная стоимость, дальше она останется такой)</span></li>
           </ul>
 
-          <p class="ticket__note">После оплаты на GetCourse вы моментально получите доступ к книге и закрытым материалам на почту.</p>
+          <p class="ticket__note">Книга-справочник в PDF и доступ к платформе открываются сразу после оплаты.</p>
         </div><!-- конец ticket__main -->
 
        <!-- Правая колонка: кнопки оплаты и мини-форма для PayPal -->
@@ -1397,8 +1396,8 @@ em { font-style: italic; }
       if (el) ioBuy.observe(el);
     });
 
-    // Целевое время: 30 ноября 2026 включительно (до полуночи по Канарским островам, WET / UTC+0)
-const deadline = new Date('2026-12-01T00:00:00+00:00').getTime();
+    // Целевое время: четверг, 3 декабря 2026, 18:30 по Буэнос-Айресу (UTC-3)
+const deadline = new Date('2026-12-03T18:30:00-03:00').getTime();
     function updateTimer() {
       const now = new Date().getTime();
       const diff = deadline - now;
