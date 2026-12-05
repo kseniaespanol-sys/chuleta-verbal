@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Chuleta Verbal - все о глаголах и временах испанского | Ксения Северинова</title>
-  <meta name="description" content="Практический курс-справочник по всей системе испанских глаголов, времён и смыслов от филолога и преподавателя с 14-летним стажем. Сейчас −10%: 89 € / 8 900 ₽.">
+  <meta name="description" content="Курс-справочник по всей системе испанских глаголов, времён и смыслов от филолога и преподавателя с 14-летним стажем: книга на 268 страниц, около 120 схем и платформа на 361 упражнение. Доступ навсегда.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Dela+Gothic+One&family=Golos+Text:wght@400;500;600;700&display=swap">
@@ -116,6 +116,7 @@ h3 { font-family: var(--font-body); font-weight: 700; font-size: var(--text-xl);
 em { font-style: italic; }
 :focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; border-radius: 6px; }
 .only-narrow { display: none; }
+[hidden] { display: none !important; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .wrap { width: min(100% - 2 * var(--gutter), var(--page-max)); margin-inline: auto; }
 .es { font-style: italic; font-weight: 600; color: var(--color-text-strong); }
@@ -348,7 +349,8 @@ em { font-style: italic; }
 .who__icon { width: 64px; height: 64px; margin-bottom: var(--space-4); }
 
 /* Path / Modules */
-.path { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
+.path { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-5); }
+.stop--soon .stop__card { --sk-bg: var(--color-tint); }
 .path__line { position: absolute; left: 0; right: 0; top: 14px; height: 40px; width: 100%; overflow: visible; z-index: -1; }
 .stop__when { display: inline-flex; align-items: flex-start; gap: 10px; margin-bottom: var(--space-5); }
 .stop__when .stop__label { padding-top: 2px; }
@@ -548,6 +550,40 @@ em { font-style: italic; }
 .dock a:hover { transform: rotate(-8deg) scale(1.06); }
 .dock .dock__cta { display: none; }
 
+/* Stats */
+.stats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-4); }
+.stat { padding: var(--space-5) var(--space-4); text-align: center; }
+.stat:nth-child(even) { --sk-bg: var(--color-surface-warm); }
+.stat b { display: block; font-family: var(--font-display); font-weight: 400; font-size: var(--text-2xl); line-height: 1; color: var(--color-text-strong); }
+.stat span { display: block; margin-top: 8px; font-size: var(--text-sm); line-height: 1.3; color: var(--color-text-muted); }
+
+/* Video */
+.video { --sk-shadow: 10px; padding: 14px; max-width: 960px; margin-inline: auto; }
+.video__frame { position: relative; aspect-ratio: 16 / 9; background: var(--color-surface-ink); border-radius: 10px; overflow: hidden; }
+.video__frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video__empty { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: var(--space-5); font-family: var(--font-hand); font-weight: 700; font-size: var(--text-hand-lg); color: var(--color-text-on-ink); }
+.video__cap { margin: var(--space-4) 0 0; text-align: center; font-family: var(--font-hand); font-weight: 700; font-size: var(--text-hand-md); color: var(--color-text-strong); }
+
+/* Screens */
+.shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
+.shot { margin: 0; padding: 12px 12px 0; cursor: zoom-in; }
+.shot:nth-child(3n+1) { transform: rotate(-1deg); }
+.shot:nth-child(3n+2) { --sk-bg: var(--color-surface-warm); transform: rotate(.8deg); }
+.shot img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: var(--color-surface); border-radius: 6px; }
+.shot figcaption { padding: 10px 4px 14px; font-size: var(--text-sm); font-weight: 600; line-height: 1.35; color: var(--color-text-strong); }
+.lightbox { border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 94vh; }
+.lightbox::backdrop { background: rgba(43, 23, 68, .82); }
+.lightbox img { max-width: 96vw; max-height: 90vh; object-fit: contain; border-radius: 8px; }
+.lightbox__close { position: fixed; top: 14px; right: 18px; width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--color-paper, #f9f8f4); background: var(--color-surface-ink); color: #f9f8f4; font-size: 26px; line-height: 1; cursor: pointer; }
+
+/* Reviews */
+.reviews { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-6); }
+.review { padding: var(--space-6); }
+.review:nth-child(even) { --sk-bg: var(--color-surface-warm); }
+.review blockquote { margin: 0 0 var(--space-4); font-size: var(--text-lg); line-height: 1.5; font-weight: 500; color: var(--color-text-strong); }
+.review blockquote::before { content: "“"; display: block; font-family: var(--font-display); font-size: 3rem; line-height: .6; color: var(--color-accent); margin-bottom: 8px; }
+.review cite { font-family: var(--font-hand); font-weight: 700; font-style: normal; font-size: var(--text-hand-sm); color: var(--color-text-muted); }
+
 /* Motion */
 @media (prefers-reduced-motion: no-preference) {
   .js .hero .draw path { stroke-dashoffset: var(--len, 1200); animation: draw var(--dur-draw) var(--ease-out) forwards; animation-delay: var(--d, .3s); }
@@ -565,6 +601,8 @@ em { font-style: italic; }
   .hero { grid-template-columns: 1fr; gap: var(--space-8); padding-bottom: var(--space-8); }
   .chuleta { margin-top: var(--space-4); }
   .truths { grid-template-columns: 1fr 1fr; }
+  .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .truth:nth-child(3) { grid-column: 1 / -1; }
   .method-grid { grid-template-columns: 1fr; }
   .story, .author, .lead { grid-template-columns: 1fr; gap: var(--space-7); }
@@ -592,6 +630,9 @@ em { font-style: italic; }
   .myth { grid-template-columns: 40px minmax(0, 1fr); gap: var(--space-3); }
   .myth__x { width: 38px; height: 38px; }
   .truths, .who, .eco__cols { grid-template-columns: minmax(0, 1fr); }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+  .shots { grid-template-columns: minmax(0, 1fr); }
+  .video { padding: 8px; }
   .truth:nth-child(2) { margin-top: 0; }
   .basta__end { grid-template-columns: 1fr; gap: var(--space-4); }
   .basta__end svg { width: 56px; height: 56px; }
@@ -629,7 +670,7 @@ em { font-style: italic; }
 
   <!-- Ribbon -->
   <div class="ribbon" role="note">
-    🚀 <b>CHULETA VERBAL:</b> сейчас действует цена <b>8 990 ₽ / 89 €</b>. В четверг, 3 декабря, в 22:30 по Мадриду (00:30 МСК) стоимость станет полной — <b>9 980 ₽ / 98 €</b>.
+    📘 <b>CHULETA VERBAL</b> уже у читателей: второе издание на <b>268 страниц</b> + открытая платформа на <b>361 упражнение</b>. Все будущие издания — бесплатно.
   </div>
 
   <!-- Header -->
@@ -644,7 +685,7 @@ em { font-style: italic; }
         <a href="https://t.me/KseniaSevera" target="_blank" aria-label="Telegram"><svg width="22" height="22" aria-hidden="true"><use href="#i-tg"/></svg></a>
         <a href="mailto:blablaespanish@gmail.com?subject=Вопрос%20по%20Chuleta%20Verbal" aria-label="Email"><svg width="22" height="22" aria-hidden="true"><use href="#i-mail"/></svg></a>
       </nav>
-     <a class="btn btn--main sketch" href="#buy"><span class="only-wide">оплатить и учить испанский</span><span class="only-narrow">Пока есть скидка −10%</span></a>
+     <a class="btn btn--main sketch" href="#buy"><span class="only-wide">оплатить и учить испанский</span><span class="only-narrow">Купить Chuleta</span></a>
     </div>
   </header>
 
@@ -668,20 +709,20 @@ em { font-style: italic; }
           <br><br>
           <b>Хватит зубрить оторванную теорию.</b> Практический курс-навигатор по всей системе испанских глаголов, смыслов и конструкций от преподавателя с 14-летним стажем, филолога престижного Universidad de Alcalá (топ-3 вузов Испании), экс-переводчика послов и специалиста по нейрообучению взрослых.
           <br><br>
-          Никаких сухих списков правил и оторванных табличек. Только живые сквозные персонажи, невычищенные аудиодиалоги, авторские песни и реальная логика испанского языка носителей.
+          Никаких сухих списков правил и оторванных табличек. Книга на 268 страниц с почти 120 схемами, сквозные персонажи и живые истории, тренажёр на 361 упражнение и реальная логика испанского языка носителей. А в декабре–январе к ним добавятся авторские песни, аудиодиалоги и чек-листы DELE.
         </p>
         <div class="hero__cta">
           <a class="btn btn--main sketch" href="#buy">
-            🔥 Забрать со скидкой −10%
+            📘 Забрать Chuleta Verbal
           </a>
-          <a class="btn btn--paper sketch" href="#leadform">📋 Анкета предзаписи</a>
+          <a class="btn btn--paper sketch" href="#video">▶ Посмотреть книгу изнутри</a>
         </div>
       </div>
 
       <div class="chuleta" role="group" aria-label="Пример шпаргалки из справочника">
         <div class="sticker" aria-hidden="true">
           <svg viewBox="0 0 128 128" width="140" height="140"><path d="M64 4l9 12 14-7 4 15 15-2-2 15 15 4-7 14 12 9-12 9 7 14-15 4 2 15-15-2-4 15-14-7-9 12-9-12-14 7-4-15-15 2 2-15-15-4 7-14L4 64l12-9-7-14 15-4-2-15 15 2 4-15 14 7Z" fill="var(--color-accent)" stroke="var(--color-line)" stroke-width="3" stroke-linejoin="round"/></svg>
-          <span>−10%<small>до 30 ноя</small></span>
+          <span>2-е<small>издание вышло</small></span>
         </div>
         <div class="chuleta__sheet sketch">
           <span class="tape tape--a" aria-hidden="true"></span>
@@ -739,6 +780,39 @@ em { font-style: italic; }
         </div>
       </div>
     </div>
+
+    <!-- ================= Chuleta в цифрах ================= -->
+    <section class="wrap section" aria-labelledby="stats-title">
+      <div class="head">
+        <h2 id="stats-title">Chuleta в цифрах</h2>
+        <p class="head__note">второе издание, декабрь 2026</p>
+      </div>
+      <div class="stats">
+        <div class="stat sketch"><b>268</b><span>страниц A4</span></div>
+        <div class="stat sketch"><b>~120</b><span>схем, линий времени и инфографик</span></div>
+        <div class="stat sketch"><b>361</b><span>упражнение с проверкой и пояснениями</span></div>
+        <div class="stat sketch"><b>~600</b><span>глаголов в примерах и таблицах</span></div>
+        <div class="stat sketch"><b>46</b><span>коварных глаголов в «Золотой Chuleta»</span></div>
+        <div class="stat sketch"><b>11</b><span>разделов + приложение, от A2 до C1</span></div>
+      </div>
+    </section>
+
+    <!-- ================= ВИДЕО ================= -->
+    <!-- КАК ВСТАВИТЬ ВИДЕО: в атрибут data-youtube ниже вставьте ссылку на видео с YouTube
+         (подойдёт любая: https://youtu.be/XXXX, https://www.youtube.com/watch?v=XXXX или ссылка на Shorts).
+         Пока ссылки нет, на месте видео будет аккуратная заглушка. -->
+    <section class="wrap section" id="video" aria-labelledby="video-title">
+      <div class="head">
+        <h2 id="video-title">Листаю книгу вместе с вами</h2>
+        <p class="head__note">2 минуты — и вы увидите, что внутри</p>
+      </div>
+      <div class="video sketch">
+        <div class="video__frame" data-youtube="">
+          <p class="video__empty">Видео скоро появится здесь 🎬</p>
+        </div>
+        <p class="video__cap">Второе издание: схемы, таблицы, истории и «Золотая Chuleta»</p>
+      </div>
+    </section>
 
     <!-- ================= 2. Манифест: Хватит ¡basta! ================= -->
     <section class="wrap section basta" aria-labelledby="basta-title">
@@ -850,16 +924,16 @@ em { font-style: italic; }
             <p>Вы следите за историями героев, их курьезами, бытовыми спорами и неловкими ситуациями. Глагольные формы запоминаются через эмоции и юмор.</p>
           </div>
           <div class="method-item">
-            <h4>🗣️ Живые невычищенные диалоги</h4>
-            <p>Никакой цензуры и книжной духоты — живой разговорный испанский улиц Мадрида, Буэнос-Айреса и Мехико.</p>
+            <h4>🗣️ Живой, невычищенный испанский</h4>
+            <p>Никакой книжной духоты: где норма говорит одно, а улица другое. Испания и Латинская Америка, voseo, разговорный регистр — всё с пометками.</p>
           </div>
           <div class="method-item">
-            <h4>🎵 Аудио и авторские песни</h4>
-            <p>Ритмичные треки и рифмованные схемы, созданные специально под сложные времена. Глагольные конструкции намертво въедаются в память под музыку.</p>
+            <h4>🏋️ Тренажёр на 361 упражнение</h4>
+            <p>Прочитали тему — сразу потренировались. Ответ проверяется сразу, а пояснение объясняет, почему так, а не иначе. Мнемостихи помогают запомнить самые коварные формы.</p>
           </div>
           <div class="method-item">
-            <h4>🎓 Четкие ориентиры под экзамен DELE</h4>
-            <p>Разбор конкретных ловушек и конструкций, которые экзаменаторы требуют на уровнях A2, B1 и B2, без бюрократического занудства.</p>
+            <h4>🎓 Норма для экзамена и жизни</h4>
+            <p>Сначала — как правильно для DELE и официального письма, потом — как говорят на самом деле. Вы знаете обе версии и выбираете осознанно. В декабре–январе — чек-листы DELE A2, B1 и B2 со ссылками на разделы книги.</p>
           </div>
         </div>
       </div>
@@ -869,7 +943,7 @@ em { font-style: italic; }
     <section class="wrap section" id="curriculum" aria-labelledby="curr-title">
       <div class="head">
         <h2 id="curr-title">Что внутри «Chuleta Verbal»</h2>
-        <p class="head__note">11 фундаментальных разделов · полный практический навигатор</p>
+        <p class="head__note">11 разделов + приложение · 268 страниц · 361 упражнение</p>
       </div>
 
       <div class="curr-grid">
@@ -935,8 +1009,8 @@ em { font-style: italic; }
 
         <article class="sketch curr-card" style="grid-column: 1 / -1;">
           <span class="curr-tag">Раздел 11 · Приложение</span>
-          <h3>Глаголы-хамелеоны, «Золотая Chuleta» и DELE</h3>
-          <p>Действие vs. состояние (estar sentado vs sentarse). Ser vs Estar, Haber vs Tener, Decir / hablar / contar, Dejar / olvidar / quedar. Разные испанские глаголы для «резать» и топ многогранников (dar, llevar, pasar, tocar, pillar...). Сводные матрицы контрастных глаголов + чек-лист маркеров и критериев для DELE A2, B1 и B2.</p>
+          <h3>Глаголы-хамелеоны и «Золотая Chuleta»</h3>
+          <p>Действие vs. состояние (estar sentado vs sentarse). Ser vs Estar, Haber vs Tener, Decir / hablar / contar. Шесть «снять», больше десятка «резать», глаголы-векторы (traer / llevar, meter / sacar) и многоликие dar, llevar, pasar, tocar, pillar. Глаголы, которых нет в русском (madrugar, estrenar, trasnochar). И «Золотая Chuleta»: 46 самых коварных глаголов во всех временах. В приложении — пассивный залог, отрицание и вопросы. В декабре–январе — чек-листы DELE A2, B1 и B2.</p>
         </article>
       </div>
     </section>
@@ -974,7 +1048,7 @@ em { font-style: italic; }
     <!-- ================= 6. Что и когда вы получите ================= -->
     <section class="wrap section" aria-labelledby="inc-title">
       <div class="head">
-        <h2 id="inc-title">Что вы получите и когда</h2>
+        <h2 id="inc-title">Что вы получите</h2>
       </div>
       <div class="path">
         <svg class="path__line" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M30 20c120-10 240 12 380 2s260-12 400 0 240 10 360-4" fill="none" stroke="var(--color-line)" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/></svg>
@@ -988,43 +1062,101 @@ em { font-style: italic; }
             <p class="stop__tag">подарок участникам</p>
             <h3>Закрытые эфиры по системе времён</h3>
             <p>Не хотите ждать? Смотрите закрытые мастер-классы Ксении Севериновой по системе времен уже сегодня — и начинайте наводить порядок в грамматике.</p>
-            <p class="ticket__note">Ссылки на видео откроются сразу после предзаказа или заполнения анкеты.</p>
+            <p class="ticket__note">Ссылки на видео откроются сразу после оплаты или заполнения анкеты.</p>
             <a class="btn btn--ink sketch" href="#buy">Получить доступ</a>
           </div>
         </article>
 
         <article class="stop">
           <div class="stop__when">
-            <span class="stop__dot"><svg viewBox="0 0 68 68" aria-hidden="true"><path d="M34 4c17-.4 30 12.6 30 29.8 0 16.6-13.6 30-30.4 30C17 63.8 4 50.2 4.2 33.4 4.4 17.4 18 4.4 34 4Z" fill="var(--color-accent)" stroke="var(--color-line)" stroke-width="2.6"/></svg><span>17<br>ноя</span></span>
-            <span class="stop__label">этап 1</span>
+            <span class="stop__dot"><svg viewBox="0 0 68 68" aria-hidden="true"><path d="M34 4c17-.4 30 12.6 30 29.8 0 16.6-13.6 30-30.4 30C17 63.8 4 50.2 4.2 33.4 4.4 17.4 18 4.4 34 4Z" fill="var(--color-accent)" stroke="var(--color-line)" stroke-width="2.6"/></svg><span>2-е<br>изд.</span></span>
+            <span class="stop__label">уже вышла</span>
           </div>
           <div class="stop__card sketch">
-            <p class="stop__tag">PDF + ePub</p>
+            <p class="stop__tag">PDF · второе издание · 268 страниц</p>
             <h3>Книга-справочник</h3>
-            <p>Все времена, конструкции, перифразы, живые диалоги героев, авторские песни по QR-кодам и хит Испании — <span class="es">pillar</span> во всех бытовых значениях.</p>
+            <p>Все времена, конструкции и перифразы, истории с Альберто, Алексом и Бланкой и хит Испании — <span class="es">pillar</span> во всех бытовых значениях. Каждый испанский пример — с переводом.</p>
             <ul class="checks">
-              <li><svg width="22" height="22" style="color:var(--color-ok)"><use href="#check"/></svg>Удобно читать с телефона в ePub</li>
-              <li><svg width="22" height="22" style="color:var(--color-ok)"><use href="#check"/></svg>PDF для печати с живыми QR-кодами на аудио</li>
-              <li><svg width="22" height="22" style="color:var(--color-ok)"><use href="#check"/></svg>Разрушаем мифы и ловушки DELE</li>
+              <li><svg width="22" height="22" style="color:var(--color-ok)"><use href="#check"/></svg>Около 120 схем, линий времени и цветных таблиц</li>
+              <li><svg width="22" height="22" style="color:var(--color-ok)"><use href="#check"/></svg>«Золотая Chuleta»: 46 коварных глаголов во всех временах</li>
+              <li><svg width="22" height="22" style="color:var(--color-ok)"><use href="#check"/></svg>Все будущие издания — бесплатно</li>
             </ul>
           </div>
         </article>
 
         <article class="stop">
           <div class="stop__when">
-            <span class="stop__dot"><svg viewBox="0 0 68 68" aria-hidden="true"><path d="M34 4c17-.4 30 12.6 30 29.8 0 16.6-13.6 30-30.4 30C17 63.8 4 50.2 4.2 33.4 4.4 17.4 18 4.4 34 4Z" fill="var(--color-surface)" stroke="var(--color-line)" stroke-width="2.6"/></svg><span>30<br>ноя</span></span>
-            <span class="stop__label">этап 2</span>
+            <span class="stop__dot"><svg viewBox="0 0 68 68" aria-hidden="true"><path d="M34 4c17-.4 30 12.6 30 29.8 0 16.6-13.6 30-30.4 30C17 63.8 4 50.2 4.2 33.4 4.4 17.4 18 4.4 34 4Z" fill="var(--color-surface)" stroke="var(--color-line)" stroke-width="2.6"/></svg><span>361</span></span>
+            <span class="stop__label">уже открыта</span>
           </div>
           <div class="stop__card sketch">
             <p class="stop__tag">веб-кабинет</p>
             <h3>Закрытая интерактивная платформа</h3>
-            <p>Тренажёры и упражнения, шкала прогресса и трекинг пройденных тем.</p>
+            <p>361 упражнение по всем темам книги, от Presente до Subjuntivo и условных предложений уровня C1. Только на Subjuntivo — 86.</p>
             <ul class="checks">
-              <li><svg width="22" height="22" style="color:var(--color-ok)"><use href="#check"/></svg>Визуальные схемы и живые истории вместо сухой теории</li>
-              <li><svg width="22" height="22" style="color:var(--color-ok)"><use href="#check"/></svg>Автопроверка упражнений и интерактивные блоки</li>
-              <li><svg width="22" height="22" style="color:var(--color-ok)"><use href="#check"/></svg>Аудио и видеоразборы прямо в кабинете</li>
+              <li><svg width="22" height="22" style="color:var(--color-ok)"><use href="#check"/></svg>Автопроверка и пояснение «почему» к каждому ответу</li>
+              <li><svg width="22" height="22" style="color:var(--color-ok)"><use href="#check"/></svg>Тексты с переводом по наведению, без словаря</li>
+              <li><svg width="22" height="22" style="color:var(--color-ok)"><use href="#check"/></svg>Истории с героями, детектор ошибок и мнемостихи</li>
             </ul>
           </div>
+        </article>
+
+        <article class="stop stop--soon">
+          <div class="stop__when">
+            <span class="stop__dot"><svg viewBox="0 0 68 68" aria-hidden="true"><path d="M34 4c17-.4 30 12.6 30 29.8 0 16.6-13.6 30-30.4 30C17 63.8 4 50.2 4.2 33.4 4.4 17.4 18 4.4 34 4Z" fill="var(--color-tint)" stroke="var(--color-line)" stroke-width="2.6" stroke-dasharray="6 5"/></svg><span>дек<br>янв</span></span>
+            <span class="stop__label">скоро</span>
+          </div>
+          <div class="stop__card sketch">
+            <p class="stop__tag">для всех покупателей — без доплаты</p>
+            <h3>Песни, аудио и DELE</h3>
+            <p>Книга продолжает расти — всё новое приходит к вам без доплаты.</p>
+            <ul class="checks">
+              <li><svg width="22" height="22" style="color:var(--color-ok)"><use href="#check"/></svg>15 авторских песен на сложные времена — по QR-кодам прямо из книги</li>
+              <li><svg width="22" height="22" style="color:var(--color-ok)"><use href="#check"/></svg>Аудиодиалоги с героями</li>
+              <li><svg width="22" height="22" style="color:var(--color-ok)"><use href="#check"/></svg>Чек-листы DELE A2, B1 и B2 со ссылками на разделы книги</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= СКРИНЫ ================= -->
+    <!-- КАК ВСТАВИТЬ СКРИНЫ: положите картинки в папку screens/ рядом с этим файлом
+         с именами 01.jpg … 06.jpg (или поменяйте путь в src). Подписи меняются в <figcaption>.
+         Если картинки нет, её карточка просто не показывается. Чтобы добавить ещё скрин,
+         скопируйте один блок <figure> целиком. По клику скрин открывается крупно. -->
+    <section class="wrap section" id="screens" aria-labelledby="screens-title">
+      <div class="head">
+        <h2 id="screens-title">Загляните внутрь</h2>
+        <p class="head__note">нажмите на скрин, чтобы увеличить</p>
+      </div>
+      <div class="shots">
+        <figure class="shot sketch"><img src="screens/01.jpg" alt="Схема с линией времени из книги" loading="lazy"><figcaption>Линия времени: где действие началось, где закончилось и что из этого вышло</figcaption></figure>
+        <figure class="shot sketch"><img src="screens/02.jpg" alt="Цветная таблица спряжения" loading="lazy"><figcaption>Цветные таблицы: окончания и отклонения видно сразу</figcaption></figure>
+        <figure class="shot sketch"><img src="screens/03.jpg" alt="Страница «Золотой Chuleta»" loading="lazy"><figcaption>«Золотая Chuleta»: коварный глагол во всех временах на одной странице</figcaption></figure>
+        <figure class="shot sketch"><img src="screens/04.jpg" alt="Блок «Горячо, осторожно!»" loading="lazy"><figcaption>«🔥 Горячо, осторожно!» — где одна буква меняет смысл</figcaption></figure>
+        <figure class="shot sketch"><img src="screens/05.jpg" alt="Упражнение на платформе с пояснением" loading="lazy"><figcaption>Тренажёр: ответ проверяется сразу, с объяснением «почему»</figcaption></figure>
+        <figure class="shot sketch"><img src="screens/06.jpg" alt="Слайд с героями книги" loading="lazy"><figcaption>Альберто, Алекс и Бланка — с ними правило запоминается как сцена из сериала</figcaption></figure>
+      </div>
+    </section>
+
+    <dialog class="lightbox" id="lightbox" aria-label="Скрин крупно">
+      <button class="lightbox__close" type="button" aria-label="Закрыть">×</button>
+      <img src="" alt="">
+    </dialog>
+
+    <!-- ================= ОТЗЫВЫ ================= -->
+    <!-- Чтобы добавить отзыв, скопируйте блок <article class="review sketch"> целиком
+         и замените текст и подпись. -->
+    <section class="wrap section" id="reviews" aria-labelledby="reviews-title">
+      <div class="head">
+        <h2 id="reviews-title">Что говорят читатели</h2>
+        <p class="head__note">первые отзывы</p>
+      </div>
+      <div class="reviews">
+        <article class="review sketch">
+          <blockquote>Спасибо тебе огромное за такую невероятную работу! Посмотрела только первое издание, но в полном восхищении. Кааааак ты смогла сделать идеальный учебник, но не учебник? ПОТРЯСАЮЩЕ! ❤️</blockquote>
+          <cite>— читательница Chuleta Verbal</cite>
         </article>
       </div>
     </section>
@@ -1053,8 +1185,8 @@ em { font-style: italic; }
         <div class="story__text">
           <h2 id="story-title">Как шпаргалка выросла в курс-справочник</h2>
           <p>Всё началось с обычной «карманной шпаргалки» — <i>chuleta</i> в испанском не только «котлета», но и разговорное «шпаргалка» — для моих учеников, когда я искала способы просто объяснить им непривычную логику времён, форм и исключений.</p>
-          <p>Год за годом я оттачивала объяснения, убирала академическую шелуху, добавляла наглядные шкалы времён для испанских прошедших и сослагательных форм, алгоритмы для Subjuntivo и Противных Маленьких Слов. А главное — вплетала доказанные когнитивистикой и нейробиологией методики: через юмор, эмоции, сквозных персонажей, аудиодиалоги и песни.</p>
-          <p>Так шпаргалка выросла в фундаментальный практический курс-справочник. Без занудства и оторванных упражнений: в Chuleta Verbal собраны только суть, логика и живой испанский язык носителей.</p>
+          <p>Год за годом я оттачивала объяснения, убирала академическую шелуху, добавляла наглядные шкалы времён для испанских прошедших и сослагательных форм, алгоритмы для Subjuntivo и Противных Маленьких Слов. А главное — вплетала доказанные когнитивистикой и нейробиологией методики: через юмор, эмоции, сквозных персонажей, истории и мнемостихи.</p>
+          <p>Так шпаргалка выросла в фундаментальный практический курс-справочник: 268 страниц и тренажёр на 361 упражнение. Без занудства и оторванных упражнений: в Chuleta Verbal собраны только суть, логика и живой испанский язык носителей. И книга продолжает расти — все новые издания читатели получают бесплатно.</p>
         </div>
       </div>
     </section>
@@ -1076,8 +1208,9 @@ em { font-style: italic; }
             </summary>
             <div class="faq-answer">
               <p>Курс состоит из двух самостоятельных частей:</p>
-              <p>✔️ <strong>Книга-справочник (да, схемы, таблички тоже будут):</strong> бессрочный доступ. Вы скачиваете PDF к себе на планшет или компьютер и пользуетесь им всю жизнь.</p>
-              <p>✔️ <strong>Интерактивная платформа Verboleo:</strong> доступ к тренажерам и упражнениям для отработки глаголов для участников предзаказа также бессрочный.</p>
+              <p>✔️ <strong>Книга-справочник со всеми схемами и таблицами:</strong> бессрочный доступ. Вы скачиваете PDF к себе на планшет или компьютер и пользуетесь им всю жизнь. Все будущие издания вы тоже получаете бесплатно.</p>
+              <p>✔️ <strong>Интерактивная платформа:</strong> 361 упражнение для отработки глаголов, доступ бессрочный.</p>
+              <p>✔️ <strong>В декабре–январе</strong> добавятся 15 авторских песен, аудиодиалоги и чек-листы DELE A2, B1 и B2 — для всех покупателей без доплаты.</p>
             </div>
           </details>
 
@@ -1116,6 +1249,21 @@ em { font-style: italic; }
               <p><strong>Да, на 100%.</strong> Тонкости использования <em>vos</em> вместо <em>tú</em> (с их двумя особенностями в двух временах) внутри подробно разобраны. Даже то, когда уместно использовать <em>usted</em>, а когда нет. Какие глаголы табу в ЛАТАМ, но в Испании - обычное слово.</p>
               <p>В основе курса лежит академическая методология и филологическая база <em>Universidad de Alcalá</em> (топ 3 вуза по испанскому языку и один из моих преподов - член Испанской Королевской Академии по языку - RAE).</p>
               <p>В «Chuleta Verbal» вы не найдете дилетантских пересказов правил от людей без профильного образования, решивших преподавать только потому, что они носители языка / или кто просто сдал DELE.</p>
+            </div>
+          </details>
+
+          <!-- Вопрос: оплата -->
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>💳 Как оплатить из России и из-за границы?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p>✔️ <strong>В рублях:</strong> картой РФ или через СБП.</p>
+              <p>✔️ <strong>В евро:</strong> картой зарубежного банка.</p>
+              <p>✔️ <strong>В евро или долларах через PayPal:</strong> аккаунтом PayPal, банковской картой или Apple Pay.</p>
+              <p>✔️ <strong>Переводом:</strong> IBAN, Wise или USDT — напишите мне в WhatsApp, пришлю реквизиты.</p>
+              <p>Если оплата не проходит, просто напишите мне — разберёмся вместе. Письмо с доступом иногда попадает в «Спам» или «Промоакции».</p>
             </div>
           </details>
 
@@ -1165,10 +1313,12 @@ em { font-style: italic; }
           <h2 id="buy-title">Полный доступ к курсу-справочнику</h2>
           
           <!-- Счетчик обратного отсчета до повышения цены -->
-          <p style="font-family: var(--font-hand); font-weight: 700; font-size: 1.35rem; color: var(--color-pen); margin: 0 0 6px;">
-            ⏰ До повышения стоимости до 9 980 ₽ / 98 € осталось:
+          <!-- ТАЙМЕР: показывается, только пока не наступил дедлайн (дата — в скрипте, переменная deadline).
+               После дедлайна блок прячется сам. -->
+          <p id="timerLabel" hidden style="font-family: var(--font-hand); font-weight: 700; font-size: 1.35rem; color: var(--color-pen); margin: 0 0 6px;">
+            ⏰ До конца специальной цены осталось:
           </p>
-          <div class="countdown-box" id="timerBox">
+          <div class="countdown-box" id="timerBox" hidden>
             <div class="timer-unit"><span class="timer-num" id="t-days">00</span><span class="timer-lbl">дней</span></div>
             <div class="timer-unit"><span class="timer-num" id="t-hours">00</span><span class="timer-lbl">часов</span></div>
             <div class="timer-unit"><span class="timer-num" id="t-mins">00</span><span class="timer-lbl">минут</span></div>
@@ -1176,14 +1326,17 @@ em { font-style: italic; }
           </div>
 
           <div class="ticket__price">
-            <span class="big" id="ticketBigPrice">8&nbsp;990&nbsp;₽<svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M104 6C50 4 6 24 8 52s46 44 98 42 88-18 86-46S140 2 78 10" fill="none" stroke="var(--color-pen)" stroke-width="3" stroke-linecap="round"/></svg></span>
-            <span class="label"><s class="old strike" id="ticketOldPrice">9&nbsp;980&nbsp;₽</s> Текущая цена до 3 декабря</span>
+            <span class="big" id="ticketBigPrice">9&nbsp;980&nbsp;₽<svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M104 6C50 4 6 24 8 52s46 44 98 42 88-18 86-46S140 2 78 10" fill="none" stroke="var(--color-pen)" stroke-width="3" stroke-linecap="round"/></svg></span>
+            <span class="label">или 98 € / 106 $ · платите один раз, доступ навсегда</span>
           </div>
 
-          <p style="margin-bottom: 12px;"><b>График стоимости:</b></p>
+          <p style="margin-bottom: 12px;"><b>Что входит:</b></p>
           <ul style="margin: 0 0 16px; padding-left: 20px; font-size: var(--text-sm); line-height: 1.6; color: var(--color-text);">
-            <li><b>Сейчас (до 3 декабря, 22:30 по Мадриду / 00:30 МСК):</b> 8 990 ₽ / 89 €</li>
-            <li><b>С 3 декабря, 22:30 по Мадриду:</b> 9 980 ₽ / 98 € <span style="color: var(--color-text-muted);">(полная стоимость, дальше она останется такой)</span></li>
+            <li>Книга-справочник, второе издание: 268 страниц, около 120 схем и инфографик</li>
+            <li>Платформа: 361 упражнение с проверкой и пояснениями</li>
+            <li>Все будущие издания книги — бесплатно</li>
+            <li>Закрытые мастер-классы по системе времён</li>
+            <li>В декабре–январе: 15 авторских песен, аудиодиалоги и чек-листы DELE — без доплаты</li>
           </ul>
 
           <p class="ticket__note">Книга-справочник в PDF и доступ к платформе открываются сразу после оплаты.</p>
@@ -1194,17 +1347,17 @@ em { font-style: italic; }
           <p class="ticket__ask" style="margin: 0; font-size: var(--text-lg); font-weight: 700;">Выберите способ оплаты:</p>
           
           <!-- 1. Оплата в рублях (GetCourse) -->
-          <a class="btn btn--main sketch" id="btnPayRub" href="https://blablaespanish.com/pl/lite/widget/widget?id=1688391" target="_blank" rel="noopener noreferrer" style="width: 100%; justify-content: flex-start; gap: 14px;">
+          <a class="btn btn--main sketch" id="btnPayRub" href="https://blablaespanish.com/pl/lite/widget/widget?id=1696904" target="_blank" rel="noopener noreferrer" style="width: 100%; justify-content: flex-start; gap: 14px;">
             <span style="display: inline-grid; place-items: center; width: 28px; height: 28px; background: rgba(58, 32, 82, 0.12); border-radius: 50%; font-family: var(--font-display); font-size: 1.1rem; line-height: 1; color: var(--color-text-strong); flex: none;">
               ₽
             </span>
-            <span>Картой РФ / СБП — 8 900 ₽</span>
+            <span>Картой РФ / СБП — 9 980 ₽</span>
           </a>
 
           <!-- 2. Оплата в евро картой не-РФ (GetCourse) -->
-          <a class="btn btn--ink sketch" id="btnPayEur" href="https://blablaespanish.com/pl/lite/widget/widget?id=1688392" target="_blank" rel="noopener noreferrer" style="width: 100%; justify-content: flex-start; gap: 14px;">
+          <a class="btn btn--ink sketch" id="btnPayEur" href="https://blablaespanish.com/pl/lite/widget/widget?id=1696903" target="_blank" rel="noopener noreferrer" style="width: 100%; justify-content: flex-start; gap: 14px;">
             <svg class="flag" viewBox="0 0 28 20" aria-hidden="true" style="width: 28px; height: 20px; border-radius: 3px; flex: none;"><rect width="28" height="20" fill="#2d4ba0"/><g fill="#ffd34d"><circle cx="14" cy="4.5" r="1.1"/><circle cx="19.5" cy="10" r="1.1"/><circle cx="14" cy="15.5" r="1.1"/><circle cx="8.5" cy="10" r="1.1"/><circle cx="17.9" cy="6.1" r="1.1"/><circle cx="17.9" cy="13.9" r="1.1"/><circle cx="10.1" cy="13.9" r="1.1"/><circle cx="10.1" cy="6.1" r="1.1"/></g></svg>
-            <span>Картой зарубежного банка — 89 €</span>
+            <span>Картой зарубежного банка — 98 €</span>
           </a>
 
           <!-- 3. Блок оплаты через PayPal с обязательной фиксацией контактов в Google Таблицу -->
@@ -1232,10 +1385,10 @@ em { font-style: italic; }
 
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
                 <button type="button" class="btn btn--paper sketch pp-pay-btn" data-currency="USD" data-url="https://www.paypal.com/ncp/payment/QM4XLP5J7M4JY" style="min-height: 48px; padding: 10px 12px; font-size: var(--text-sm); width: 100%;">
-                  PayPal в $ (USD)
+                  PayPal · 106 $
                 </button>
                 <button type="button" class="btn btn--paper sketch pp-pay-btn" data-currency="EUR" data-url="https://www.paypal.com/ncp/payment/6PTXRXWW9CBMW" style="min-height: 48px; padding: 10px 12px; font-size: var(--text-sm); width: 100%;">
-                  PayPal в € (EUR)
+                  PayPal · 98 €
                 </button>
               </div>
             </form>
@@ -1246,19 +1399,20 @@ em { font-style: italic; }
             <p style="font-size: var(--text-xs); color: var(--color-text-muted); margin: 0 0 6px;">
                Нужен прямой перевод по реквизитам IBAN / Wise или USDT?
             </p>
-            <a href="https://wa.me/5491168169407?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5,%20%D0%9A%D1%81%D0%B5%D0%BD%D0%B8%D1%8F!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%BF%D0%BB%D0%B0%D1%82%D0%B8%D1%82%D1%8C%20Chuleta%20Verbal%20%D1%87%D0%B5%D1%80%D0%B5%D0%B7%20IBAN/Wise%20(89%20%E2%82%AC)" target="_blank" rel="noopener noreferrer" style="font-weight: 700; font-size: var(--text-sm); color: var(--color-text-strong); text-decoration: underline;">
+            <a href="https://wa.me/5491168169407?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5,%20%D0%9A%D1%81%D0%B5%D0%BD%D0%B8%D1%8F!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%BF%D0%BB%D0%B0%D1%82%D0%B8%D1%82%D1%8C%20Chuleta%20Verbal%20%D1%87%D0%B5%D1%80%D0%B5%D0%B7%20IBAN/Wise%20(98%20%E2%82%AC)" target="_blank" rel="noopener noreferrer" style="font-weight: 700; font-size: var(--text-sm); color: var(--color-text-strong); text-decoration: underline;">
               Написать в WhatsApp для реквизитов →
             </a>
           </div>
         </div><!-- конец ticket__side -->
+      </div><!-- конец ticket -->
+    </section>
 
-    
-    <!-- ================= 11. Анкета предзаписи ================= -->
+    <!-- ================= 11. Анкета: бесплатные мастер-классы ================= -->
     <section class="wrap section" id="leadform" aria-labelledby="lead-title">
       <div class="lead">
         <div class="lead__intro">
-          <h2 id="lead-title">Хотите узнать о запуске первыми?</h2>
-          <p style="margin-top:var(--space-5)">Заполните анкету — пришлём уведомление, лучшие условия предпродажи и ссылки на закрытые вебинары в подарок.</p>
+          <h2 id="lead-title">Пока не готовы купить?</h2>
+          <p style="margin-top:var(--space-5)">Оставьте контакты — пришлю ссылки на закрытые мастер-классы по системе времён в подарок и сообщу о новых изданиях и специальных предложениях.</p>
           <svg class="lead__arrow" width="160" height="70" viewBox="0 0 160 70" aria-hidden="true"><path d="M6 14c40 40 90 46 140 30m-14-14 14 14-18 8" fill="none" stroke="var(--color-line)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </div>
 
@@ -1290,10 +1444,10 @@ em { font-style: italic; }
               </select>
             </div>
             
-            <input type="hidden" name="type" value="Предзапись">
+            <input type="hidden" name="type" value="Анкета: мастер-классы">
             <input type="hidden" name="amount" value="0">
 
-            <button class="btn btn--main sketch" type="submit" id="leadSubmitBtn">Получить бонусы и уведомление</button>
+            <button class="btn btn--main sketch" type="submit" id="leadSubmitBtn">Получить мастер-классы</button>
           </div>
         </form>
       </div>
@@ -1313,11 +1467,11 @@ em { font-style: italic; }
         <div class="steps">
           <div class="steps__item sketch">
             <span class="steps__n">1</span>
-            <div><b>Chuleta Verbal</b><span>фундамент — курс-справочник, который вы берёте сейчас</span></div>
+            <div><b>Chuleta Verbal</b><span>фундамент — книга-справочник и тренажёр на 361 упражнение (уже открыты)</span></div>
           </div>
           <div class="steps__item sketch">
             <span class="steps__n">2</span>
-            <div><b>Платформа Verboleo</b><span>тренировка чанков и полное погружение в живой язык</span></div>
+            <div><b>Verboleo</b><span>следующий шаг: приложение для спряжения, значений и управления глаголов</span></div>
           </div>
         </div>
       </div>
@@ -1347,7 +1501,7 @@ em { font-style: italic; }
 
   <!-- Floating Dock -->
   <nav class="dock" aria-label="Быстрые действия">
-    <a class="dock__cta btn btn--main sketch" href="#buy">Забрать −10%</a>
+    <a class="dock__cta btn btn--main sketch" href="#buy">Купить Chuleta</a>
     <a href="https://wa.me/5491168169407?text=Здравствуйте,%20Ксения!%20Хочу%20узнать%20про%20Chuleta%20Verbal" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
       <svg class="ring" width="52" height="52" viewBox="0 0 52 52"><use href="#ring"/></svg>
       <svg class="ico" width="24" height="24" aria-hidden="true"><use href="#i-wa"/></svg>
@@ -1396,18 +1550,17 @@ em { font-style: italic; }
       if (el) ioBuy.observe(el);
     });
 
-    // Целевое время: четверг, 3 декабря 2026, 18:30 по Буэнос-Айресу (UTC-3)
-const deadline = new Date('2026-12-03T18:30:00-03:00').getTime();
+    // ТАЙМЕР. Чтобы запустить новую акцию, поставьте сюда дату конца (время по Буэнос-Айресу, UTC-3)
+    // и поменяйте цены в блоке #buy. Пока дата в прошлом, таймер скрыт.
+    const deadline = new Date('2026-12-03T18:30:00-03:00').getTime();
+    const timerBox = document.getElementById('timerBox');
+    const timerLabel = document.getElementById('timerLabel');
     function updateTimer() {
       const now = new Date().getTime();
       const diff = deadline - now;
-      if (diff <= 0) {
-        document.getElementById('t-days').textContent = '00';
-        document.getElementById('t-hours').textContent = '00';
-        document.getElementById('t-mins').textContent = '00';
-        document.getElementById('t-secs').textContent = '00';
-        return;
-      }
+      if (timerBox) timerBox.hidden = diff <= 0;
+      if (timerLabel) timerLabel.hidden = diff <= 0;
+      if (diff <= 0) return;
       const days = Math.floor(diff / (1000 * 60 * 60 * 24));
       const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
       const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
@@ -1424,6 +1577,44 @@ const deadline = new Date('2026-12-03T18:30:00-03:00').getTime();
     }
     updateTimer();
     setInterval(updateTimer, 1000);
+
+    // ВИДЕО с YouTube: берём ссылку из data-youtube и встраиваем плеер
+    document.querySelectorAll('[data-youtube]').forEach(box => {
+      const url = (box.dataset.youtube || '').trim();
+      const m = url.match(/(?:youtu\.be\/|v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/) || url.match(/^([\w-]{11})$/);
+      if (!m) return;
+      const f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + m[1] + '?rel=0';
+      f.title = 'Chuleta Verbal: листаю книгу';
+      f.loading = 'lazy';
+      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      f.allowFullscreen = true;
+      box.innerHTML = '';
+      box.appendChild(f);
+    });
+
+    // СКРИНЫ: прячем пустые карточки, по клику открываем крупно
+    const shots = document.querySelectorAll('.shot');
+    const hideShotsIfEmpty = () => {
+      const sec = document.getElementById('screens');
+      if (sec && [...shots].every(s => s.hidden)) sec.hidden = true;
+    };
+    shots.forEach(fig => {
+      const img = fig.querySelector('img');
+      const hide = () => { fig.hidden = true; hideShotsIfEmpty(); };
+      if (img.complete && img.naturalWidth === 0) hide();
+      img.addEventListener('error', hide);
+    });
+    const lb = document.getElementById('lightbox');
+    if (lb && lb.showModal) {
+      const lbImg = lb.querySelector('img');
+      shots.forEach(fig => fig.addEventListener('click', () => {
+        const img = fig.querySelector('img');
+        lbImg.src = img.src; lbImg.alt = img.alt;
+        lb.showModal();
+      }));
+      lb.addEventListener('click', e => { if (e.target === lb || e.target.closest('.lightbox__close')) lb.close(); });
+    }
 
     // Интерактив «Снять»
     const SNYAT = [
@@ -1592,7 +1783,7 @@ const deadline = new Date('2026-12-03T18:30:00-03:00').getTime();
         fd.append('phone', phoneEl.value.trim());
         fd.append('country', 'PayPal (' + currency + ')');
         fd.append('type', 'Попытка оплаты PayPal (' + currency + ')');
-        fd.append('amount', currency === 'USD' ? '99 USD' : '89 EUR');
+        fd.append('amount', currency === 'USD' ? '106 USD' : '98 EUR');
 
         fetch(scriptURL, {
           method: 'POST',
